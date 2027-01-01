@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Check, Copy, Share2 } from 'lucide-react';
 import { QRCodeSVG } from 'qrcode.react';
-import { Link } from 'react-router-dom';
 import { Language } from '../../types/wedding';
 import { FloatingPetals, FloralDivider } from '../common/OrnamentalMotifs';
 import { SectionHeader } from '../common/SectionHeader';
@@ -23,7 +22,6 @@ interface ShareFooterSectionProps {
     quote: string;
     couple: string;
     blessings: string;
-    adminLink: string;
   };
 }
 
@@ -54,8 +52,7 @@ export const ShareFooterSection: React.FC<ShareFooterSectionProps> = ({
 
   return (
     <>
-      {/* Section 12: WhatsApp Sharing & QR Code */}
-      <section id="share" className="paper-texture px-4 py-16 sm:px-6 sm:py-20">
+      <section id="share" className="bg-champagne/30 px-4 py-10 sm:px-6 sm:py-14">
         <div className="mx-auto max-w-4xl">
           <SectionHeader
             eyebrow={shareCopy.eyebrow}
@@ -65,23 +62,23 @@ export const ShareFooterSection: React.FC<ShareFooterSectionProps> = ({
           />
 
           <motion.div
-            initial={{ opacity: 0, y: 18 }}
+            initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="royal-frame flex flex-col items-center justify-between gap-8 rounded-3xl bg-ivory-light p-6 sm:flex-row sm:p-10"
+            transition={{ duration: 0.55 }}
+            className="royal-frame flex flex-col items-center justify-between gap-6 rounded-3xl bg-ivory-light p-5 sm:flex-row sm:p-8"
           >
             <div className="flex flex-col items-center text-center sm:items-start sm:text-left">
-              <p className="max-w-md whitespace-pre-line text-sm leading-relaxed text-brown/85">
+              <p className="max-w-md whitespace-pre-line text-xs leading-relaxed text-brown/85 sm:text-sm">
                 {shareCopy.whatsappText}
               </p>
 
-              <div className="mt-6 flex w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row sm:justify-start">
+              <div className="mt-5 flex w-full flex-col justify-center gap-2.5 sm:w-auto sm:flex-row sm:justify-start">
                 <a
                   href={whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 rounded-full bg-[#25D366] px-6 py-3 text-xs font-semibold tracking-wider text-white shadow-md transition hover:brightness-95"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-[#25D366] px-5 py-2.5 text-xs font-semibold tracking-wider text-white shadow-md transition hover:brightness-95"
                 >
                   <Share2 className="h-4 w-4" />
                   <span className={lang === 'gu' ? 'gu-text text-sm tracking-normal' : 'uppercase'}>
@@ -92,7 +89,7 @@ export const ShareFooterSection: React.FC<ShareFooterSectionProps> = ({
                 <button
                   type="button"
                   onClick={handleCopy}
-                  className="inline-flex items-center justify-center gap-2 rounded-full border border-gold bg-ivory px-6 py-3 text-xs font-semibold tracking-wider text-maroon transition hover:bg-champagne/40"
+                  className="inline-flex items-center justify-center gap-2 rounded-full border border-gold bg-ivory px-5 py-2.5 text-xs font-semibold tracking-wider text-maroon transition hover:bg-champagne/40"
                 >
                   {copied ? (
                     <Check className="h-4 w-4 text-sage" />
@@ -106,15 +103,15 @@ export const ShareFooterSection: React.FC<ShareFooterSectionProps> = ({
               </div>
             </div>
 
-            <div className="flex flex-col items-center rounded-2xl border border-gold/50 bg-ivory p-4 shadow-sm">
+            <div className="flex flex-col items-center rounded-2xl border border-gold/50 bg-ivory p-3.5 shadow-sm">
               <QRCodeSVG
                 value={siteUrl}
-                size={128}
+                size={112}
                 bgColor="#F7F0E3"
                 fgColor="#743B36"
                 level="M"
               />
-              <span className={`mt-2.5 text-[11px] font-medium text-brown/75 ${lang === 'gu' ? 'gu-text' : ''}`}>
+              <span className={`mt-2 text-[11px] font-medium text-brown/75 ${lang === 'gu' ? 'gu-text' : ''}`}>
                 {shareCopy.qrCaption}
               </span>
             </div>
@@ -122,26 +119,25 @@ export const ShareFooterSection: React.FC<ShareFooterSectionProps> = ({
         </div>
       </section>
 
-      {/* Section 13: Emotional Footer (Extra bottom padding on mobile for quick-bar clearance) */}
-      <footer className="relative overflow-hidden border-t border-gold/40 bg-maroon px-4 pb-24 pt-14 text-center text-ivory sm:px-6 md:pb-14">
+      <footer className="relative overflow-hidden border-t border-gold/40 bg-maroon px-4 pb-24 pt-10 text-center text-ivory sm:px-6 md:pb-12">
         <FloatingPetals count={5} />
         <motion.div
-          initial={{ opacity: 0, y: 14 }}
+          initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
+          transition={{ duration: 0.6 }}
           className="relative z-10 mx-auto max-w-2xl"
         >
           <p className="gu-text text-xs tracking-widest text-gold-light">॥ શ્રી ગણેશાય નમઃ ॥</p>
           <p
-            className={`mt-4 text-base leading-relaxed text-ivory/95 sm:text-lg ${
-              lang === 'gu' ? 'gu-text' : 'font-serif italic text-xl'
+            className={`mt-3 text-sm leading-relaxed text-ivory/95 sm:text-base ${
+              lang === 'gu' ? 'gu-text' : 'font-serif italic text-lg'
             }`}
           >
             {footerCopy.quote}
           </p>
 
-          <FloralDivider className="my-6 opacity-85" />
+          <FloralDivider className="my-5 opacity-85" />
 
           <p
             className={`${
@@ -150,18 +146,9 @@ export const ShareFooterSection: React.FC<ShareFooterSectionProps> = ({
           >
             {footerCopy.couple}
           </p>
-          <p className={`mt-2 text-xs text-ivory/80 ${lang === 'gu' ? 'gu-text text-sm' : ''}`}>
+          <p className={`mt-1.5 text-xs text-ivory/80 ${lang === 'gu' ? 'gu-text text-sm' : ''}`}>
             {footerCopy.blessings}
           </p>
-
-          <div className="mt-8 border-t border-ivory/15 pt-5 text-xs text-ivory/65">
-            <Link
-              to="/admin"
-              className="underline underline-offset-4 transition hover:text-gold-light"
-            >
-              {footerCopy.adminLink}
-            </Link>
-          </div>
         </motion.div>
       </footer>
     </>

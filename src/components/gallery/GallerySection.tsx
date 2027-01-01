@@ -56,7 +56,7 @@ export const GallerySection: React.FC<GallerySectionProps> = ({ lang, images, co
   ];
 
   return (
-    <section id="gallery" className="bg-champagne/30 px-4 py-16 sm:px-6 sm:py-24">
+    <section id="gallery" className="bg-champagne/30 px-4 py-10 sm:px-6 sm:py-14">
       <div className="mx-auto max-w-5xl">
         <SectionHeader
           eyebrow={copy.eyebrow}
@@ -65,8 +65,7 @@ export const GallerySection: React.FC<GallerySectionProps> = ({ lang, images, co
           lang={lang}
         />
 
-        {/* Category Tabs */}
-        <div className="mb-8 flex justify-center gap-2">
+        <div className="mb-6 flex justify-center gap-2">
           {tabs.map((tab) => (
             <button
               key={tab.key}
@@ -86,17 +85,16 @@ export const GallerySection: React.FC<GallerySectionProps> = ({ lang, images, co
           ))}
         </div>
 
-        {/* Clean Editorial 3-Image Grid */}
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-5 sm:grid-cols-3">
           {visibleImages.map((item, idx) => (
             <motion.button
               key={item.id}
               type="button"
               onClick={() => setActiveIndex(idx)}
-              initial={{ opacity: 0, y: 18 }}
+              initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.55, delay: idx * 0.08 }}
+              transition={{ duration: 0.5, delay: idx * 0.08 }}
               className="group relative overflow-hidden rounded-2xl border border-gold/60 bg-ivory-light p-2 text-left shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
             >
               <div className="relative overflow-hidden rounded-xl">
@@ -104,9 +102,9 @@ export const GallerySection: React.FC<GallerySectionProps> = ({ lang, images, co
                   src={item.image_url}
                   alt={lang === 'gu' ? item.title_gu : item.title_en}
                   loading="lazy"
-                  className="aspect-[3/4] w-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                  className="aspect-[4/5] w-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
                 />
-                <div className="absolute inset-0 flex items-end bg-gradient-to-t from-brown/75 via-transparent to-transparent p-4 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                <div className="absolute inset-0 flex items-end bg-gradient-to-t from-brown/75 via-transparent to-transparent p-3 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
                   <div className="flex w-full items-center justify-between text-ivory">
                     <span className={`text-xs font-medium ${lang === 'gu' ? 'gu-text' : ''}`}>
                       {lang === 'gu' ? item.title_gu : item.title_en}
@@ -115,7 +113,7 @@ export const GallerySection: React.FC<GallerySectionProps> = ({ lang, images, co
                   </div>
                 </div>
               </div>
-              <div className="px-2 py-2.5">
+              <div className="px-2 py-2">
                 <p
                   className={`text-sm font-semibold text-maroon ${
                     lang === 'gu' ? 'gu-text' : 'font-serif text-base'
@@ -123,7 +121,7 @@ export const GallerySection: React.FC<GallerySectionProps> = ({ lang, images, co
                 >
                   {lang === 'gu' ? item.title_gu : item.title_en}
                 </p>
-                <p className={`mt-0.5 text-xs text-brown/75 ${lang === 'gu' ? 'gu-text' : ''}`}>
+                <p className={`text-xs text-brown/75 ${lang === 'gu' ? 'gu-text' : ''}`}>
                   {lang === 'gu' ? item.caption_gu : item.caption_en}
                 </p>
               </div>
@@ -132,7 +130,6 @@ export const GallerySection: React.FC<GallerySectionProps> = ({ lang, images, co
         </div>
       </div>
 
-      {/* Lightbox Modal */}
       <AnimatePresence>
         {activeIndex !== null && visibleImages[activeIndex] && (
           <motion.div
@@ -176,7 +173,7 @@ export const GallerySection: React.FC<GallerySectionProps> = ({ lang, images, co
                 className="max-h-[75vh] w-full rounded-xl object-contain"
               />
 
-              <div className="flex items-center justify-between px-3 py-3">
+              <div className="flex items-center justify-between px-3 py-2.5">
                 <button
                   type="button"
                   onClick={showPrev}

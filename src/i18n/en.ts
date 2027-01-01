@@ -15,7 +15,6 @@ export const en = {
     gallery: 'Memories',
     wishes: 'Blessings',
     share: 'Share',
-    admin: 'Admin',
   },
   envelope: {
     preTitle: 'Shubh Vivah • 28 January 2027',
@@ -23,20 +22,20 @@ export const en = {
     subtext: 'With the blessings of elders, the Depani & Banugariya families warmly welcome you',
     openBtn: 'OPEN INVITATION',
     skipBtn: 'Skip intro',
-    musicLabel: 'Sacred Shehnai & Flute Chime',
+    musicLabel: 'Now Playing: Aaj Sajeya',
   },
   hero: {
     togetherWith: 'Together with their families',
     inviteLine: 'JOYFULLY INVITE YOU TO CELEBRATE THEIR WEDDING',
     dateDisplay: '28 JANUARY 2027',
     subDateNote: 'Wedding Festivities: 28 – 29 January 2027 • Talala (Gir)',
-    scrollHint: 'Scroll to explore the invitation',
+    scrollHint: 'Scroll to explore',
     wishesCta: 'Send Blessings',
     eventsCta: 'View Ceremonies',
   },
   countdown: {
     eyebrow: 'Counting Down To The Auspicious Days',
-    heading: 'Until The Wedding Celebrations Begin',
+    heading: 'Until The Wedding Begins',
     days: 'Days',
     hours: 'Hours',
     minutes: 'Minutes',
@@ -54,7 +53,7 @@ export const en = {
   },
   story: {
     eyebrow: 'Sacred Bonds & Family Blessings',
-    heading: 'A Union of Two Families',
+    heading: 'Mangal Parinay & Family Verses',
     subtitle: 'Rooted in Gujarati heritage, guided by the grace of Maa Umiya and Shri Nathji Bava.',
     cardTitle: 'Mangal Parinay — Family Invitation',
     kalaravTitle: '॥ Kalarav ॥',
@@ -97,7 +96,7 @@ export const en = {
   venue: {
     eyebrow: 'Where We Gather',
     heading: 'Wedding Venue & Directions',
-    subtitle: 'Find location details and navigation for the celebrations.',
+    subtitle: 'Location details and quick navigation for the celebrations.',
     unconfirmedBadge: 'From Invitation Card (Subject to Final Confirmation)',
     confirmedBadge: 'Confirmed Venue',
     venueNameLabel: 'Venue',
@@ -107,7 +106,7 @@ export const en = {
     getDirections: 'Get Directions',
     mapFallbackTitle: 'Interactive Map Ready for API Key',
     mapFallbackDesc:
-      'Tap below to open exact directions in Google Maps. (Add VITE_GOOGLE_MAPS_API_KEY in environment variables to embed the live map.)',
+      'Tap below to open exact directions in Google Maps.',
   },
   gallery: {
     eyebrow: 'Precious Moments',
@@ -130,19 +129,18 @@ export const en = {
     messagePlaceholder: 'Write your blessings and warm wishes for Aman & Mirali...',
     submit: 'Send Blessings',
     submitting: 'Sending...',
-    submittedNote:
-      'Thank you! Your blessing has been received and will appear on the blessing wall after family review.',
+    submittedNote: 'Thank you! Your heartfelt blessing has been added to the blessing wall.',
     emptyWall: 'Be the first to share a blessing for Aman & Mirali!',
     errorEmpty: 'Please enter both your name and a blessing message.',
   },
   share: {
     eyebrow: 'Share With Loved Ones',
     heading: 'Invite Friends & Relatives',
-    subtitle: 'Easily share this invitation on WhatsApp or scan the QR code.',
+    subtitle: 'Share this invitation on WhatsApp or scan the QR code.',
     whatsappBtn: 'Share on WhatsApp',
-    copyBtn: 'Copy Invitation Link',
+    copyBtn: 'Copy Link',
     copiedBtn: 'Link Copied!',
-    qrCaption: 'Scan to open the wedding invitation',
+    qrCaption: 'Scan to open invitation',
     whatsappText:
       'With immense joy, we invite you to celebrate the wedding of Aman and Mirali on 28 January 2027.\n\nYour presence and blessings will make our celebration even more special.\n\nView the invitation:',
   },
@@ -151,6 +149,5 @@ export const en = {
       '“Some moments become memories, and some celebrations become family stories. We would be honoured to have you with us.”',
     couple: 'Aman & Mirali',
     blessings: 'With love and blessings from both families — Banugariya & Depani Parivar',
-    adminLink: 'Family Admin Portal',
   },
 };

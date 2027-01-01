@@ -195,7 +195,7 @@ export const EventsSection: React.FC<EventsSectionProps> = ({
   return (
     <section
       id="events"
-      className="bandhani-dots relative overflow-hidden border-y border-gold/30 bg-champagne/25 px-3.5 py-16 sm:px-6 sm:py-24"
+      className="bandhani-dots relative overflow-hidden border-y border-gold/30 bg-champagne/25 px-3.5 py-10 sm:px-6 sm:py-14"
     >
       <div className="mx-auto max-w-5xl">
         <SectionHeader

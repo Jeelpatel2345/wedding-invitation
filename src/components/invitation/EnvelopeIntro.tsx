@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Sparkles } from 'lucide-react';
 import { Language } from '../../types/wedding';
+import { royalAudio } from '../../utils/audio';
 import { CornerFlourish, MandalaBackdrop } from '../common/OrnamentalMotifs';
 
 interface EnvelopeIntroProps {
@@ -35,6 +36,8 @@ export const EnvelopeIntro: React.FC<EnvelopeIntroProps> = ({
 
   const handleOpen = () => {
     if (opening) return;
+    // Start Aaj Sajeya synchronously inside click gesture for iOS Safari / mobile compatibility
+    void royalAudio.start();
     setOpening(true);
     window.setTimeout(() => {
       onComplete(true);

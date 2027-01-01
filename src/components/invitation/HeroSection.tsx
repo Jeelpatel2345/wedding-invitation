@@ -38,7 +38,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ lang, settings, copy }
   return (
     <section
       id="invitation"
-      className="paper-texture relative overflow-hidden px-3 pb-14 pt-6 sm:px-6 sm:pb-24 sm:pt-12"
+      className="paper-texture relative overflow-hidden px-3 pb-10 pt-4 sm:px-6 sm:pb-14 sm:pt-8"
     >
       {/* Floating petals */}
       <FloatingPetals count={9} />

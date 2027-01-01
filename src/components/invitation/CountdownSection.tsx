@@ -69,7 +69,7 @@ export const CountdownSection: React.FC<CountdownSectionProps> = ({
   return (
     <section
       id="countdown"
-      className="bandhani-dots relative border-y border-gold/25 bg-champagne/40 px-4 py-14 sm:px-6 sm:py-20"
+      className="bandhani-dots relative border-y border-gold/25 bg-champagne/40 px-4 py-9 sm:px-6 sm:py-12"
     >
       <div className="mx-auto max-w-4xl">
         <SectionHeader
@@ -84,10 +84,10 @@ export const CountdownSection: React.FC<CountdownSectionProps> = ({
             initial={{ opacity: 0, scale: 0.96 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
-            className="royal-frame rounded-2xl bg-ivory-light px-6 py-8 text-center"
+            className="royal-frame rounded-2xl bg-ivory-light px-6 py-6 text-center"
           >
             <p
-              className={`text-lg font-semibold text-maroon sm:text-xl ${
+              className={`text-base font-semibold text-maroon sm:text-lg ${
                 lang === 'gu' ? 'gu-text' : 'font-serif'
               }`}
             >
@@ -95,37 +95,37 @@ export const CountdownSection: React.FC<CountdownSectionProps> = ({
             </p>
           </motion.div>
         ) : (
-          <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-4 sm:gap-6">
+          <div className="grid grid-cols-4 gap-2.5 sm:gap-5">
             {blocks.map((item, idx) => {
               const formatted = String(item.value).padStart(2, '0');
               return (
                 <motion.div
                   key={item.label}
-                  initial={{ opacity: 0, y: 18, scale: 0.96 }}
+                  initial={{ opacity: 0, y: 14, scale: 0.96 }}
                   whileInView={{ opacity: 1, y: 0, scale: 1 }}
                   viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: idx * 0.08 }}
-                  whileHover={{ y: -4 }}
-                  className="royal-frame relative flex flex-col items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-b from-ivory-light to-champagne/35 px-4 py-6 text-center"
+                  transition={{ duration: 0.45, delay: idx * 0.06 }}
+                  whileHover={{ y: -3 }}
+                  className="royal-frame relative flex flex-col items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-b from-ivory-light to-champagne/35 px-2 py-4 text-center sm:px-4 sm:py-5"
                 >
                   <span className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-gold/20 via-gold to-gold/20" />
-                  <div className="relative h-12 overflow-hidden sm:h-14">
+                  <div className="relative h-9 overflow-hidden sm:h-12">
                     <AnimatePresence mode="popLayout">
                       <motion.span
                         key={formatted}
-                        initial={{ y: 18, opacity: 0 }}
+                        initial={{ y: 14, opacity: 0 }}
                         animate={{ y: 0, opacity: 1 }}
-                        exit={{ y: -18, opacity: 0 }}
-                        transition={{ duration: 0.28, ease: 'easeOut' }}
-                        className="block font-serif text-4xl font-bold text-maroon sm:text-5xl"
+                        exit={{ y: -14, opacity: 0 }}
+                        transition={{ duration: 0.25, ease: 'easeOut' }}
+                        className="block font-serif text-2xl font-bold text-maroon sm:text-4xl"
                       >
                         {formatted}
                       </motion.span>
                     </AnimatePresence>
                   </div>
                   <span
-                    className={`mt-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-gold-dark sm:text-xs ${
-                      lang === 'gu' ? 'gu-text text-sm tracking-normal' : ''
+                    className={`mt-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-gold-dark sm:text-xs sm:tracking-[0.2em] ${
+                      lang === 'gu' ? 'gu-text text-xs tracking-normal' : ''
                     }`}
                   >
                     {item.label}

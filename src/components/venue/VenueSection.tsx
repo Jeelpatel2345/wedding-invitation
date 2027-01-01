@@ -123,7 +123,7 @@ export const VenueSection: React.FC<VenueSectionProps> = ({ lang, venue, copy })
   const desc = lang === 'gu' ? venue.description_gu : venue.description_en;
 
   return (
-    <section id="venue" className="paper-texture px-4 py-16 sm:px-6 sm:py-24">
+    <section id="venue" className="paper-texture px-4 py-10 sm:px-6 sm:py-14">
       <div className="mx-auto max-w-5xl">
         <SectionHeader
           eyebrow={copy.eyebrow}
@@ -133,17 +133,16 @@ export const VenueSection: React.FC<VenueSectionProps> = ({ lang, venue, copy })
         />
 
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.65 }}
+          transition={{ duration: 0.55 }}
           className="royal-frame grid overflow-hidden rounded-3xl bg-ivory-light md:grid-cols-12"
         >
-          {/* Details */}
-          <div className="flex flex-col justify-between p-6 sm:p-8 md:col-span-5">
+          <div className="flex flex-col justify-between p-5 sm:p-7 md:col-span-5">
             <div>
               <span
-                className={`inline-block rounded-full border px-3 py-1 text-[11px] font-semibold ${
+                className={`inline-block rounded-full border px-3 py-0.5 text-[11px] font-semibold ${
                   venue.is_confirmed
                     ? 'border-sage/35 bg-sage/10 text-sage'
                     : 'border-gold/50 bg-champagne/50 text-gold-dark'
@@ -153,42 +152,42 @@ export const VenueSection: React.FC<VenueSectionProps> = ({ lang, venue, copy })
               </span>
 
               <h3
-                className={`mt-4 text-2xl font-semibold text-maroon ${
+                className={`mt-3 text-xl font-semibold text-maroon sm:text-2xl ${
                   lang === 'gu' ? 'gu-text' : 'font-serif text-3xl'
                 }`}
               >
                 {venueName}
               </h3>
 
-              <dl className="mt-5 space-y-3 text-sm">
+              <dl className="mt-4 space-y-2.5 text-sm">
                 <div>
-                  <dt className="text-xs font-semibold uppercase tracking-wider text-gold-dark">
+                  <dt className="text-[11px] font-semibold uppercase tracking-wider text-gold-dark">
                     {copy.addressLabel}
                   </dt>
-                  <dd className={`mt-0.5 text-brown/90 ${lang === 'gu' ? 'gu-text' : ''}`}>
+                  <dd className={`mt-0.5 text-xs text-brown/90 sm:text-sm ${lang === 'gu' ? 'gu-text' : ''}`}>
                     {address}
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-xs font-semibold uppercase tracking-wider text-gold-dark">
+                  <dt className="text-[11px] font-semibold uppercase tracking-wider text-gold-dark">
                     {copy.cityLabel}
                   </dt>
-                  <dd className={`mt-0.5 text-brown/90 ${lang === 'gu' ? 'gu-text' : ''}`}>
+                  <dd className={`mt-0.5 text-xs text-brown/90 sm:text-sm ${lang === 'gu' ? 'gu-text' : ''}`}>
                     {city}
                   </dd>
                 </div>
               </dl>
 
               <p
-                className={`mt-4 text-xs leading-relaxed text-brown/75 ${
-                  lang === 'gu' ? 'gu-text text-sm' : ''
+                className={`mt-3 text-xs leading-relaxed text-brown/75 ${
+                  lang === 'gu' ? 'gu-text' : ''
                 }`}
               >
                 {desc}
               </p>
             </div>
 
-            <div className="mt-6 flex flex-col gap-2.5 sm:flex-row md:flex-col">
+            <div className="mt-5 flex flex-col gap-2 sm:flex-row md:flex-col">
               <a
                 href={directionsUrl}
                 target="_blank"
@@ -215,11 +214,10 @@ export const VenueSection: React.FC<VenueSectionProps> = ({ lang, venue, copy })
             </div>
           </div>
 
-          {/* Interactive Google Map or Safe Functional Fallback */}
-          <div className="relative min-h-[300px] border-t border-gold/30 bg-champagne/30 md:col-span-7 md:border-l md:border-t-0">
+          <div className="relative min-h-[250px] border-t border-gold/30 bg-champagne/30 md:col-span-7 md:border-l md:border-t-0">
             {apiKey && !mapFailed ? (
               <>
-                <div ref={mapContainerRef} className="h-full min-h-[340px] w-full" />
+                <div ref={mapContainerRef} className="h-full min-h-[280px] w-full" />
                 {!mapReady && (
                   <div className="absolute inset-0 flex items-center justify-center bg-ivory/80 text-sm text-maroon">
                     Loading Google Maps...
@@ -227,20 +225,20 @@ export const VenueSection: React.FC<VenueSectionProps> = ({ lang, venue, copy })
                 )}
               </>
             ) : (
-              <div className="flex h-full min-h-[320px] flex-col items-center justify-center bg-gradient-to-br from-champagne/50 via-ivory to-champagne/40 p-8 text-center">
-                <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-full border-2 border-gold bg-maroon text-ivory shadow-lg">
-                  <MapPin className="h-7 w-7 text-gold-light" />
+              <div className="flex h-full min-h-[260px] flex-col items-center justify-center bg-gradient-to-br from-champagne/50 via-ivory to-champagne/40 p-6 text-center">
+                <div className="mb-3 flex h-14 w-14 items-center justify-center rounded-full border-2 border-gold bg-maroon text-ivory shadow-lg">
+                  <MapPin className="h-6 w-6 text-gold-light" />
                 </div>
                 <h4
-                  className={`text-xl font-semibold text-maroon ${
+                  className={`text-lg font-semibold text-maroon ${
                     lang === 'gu' ? 'gu-text' : 'font-serif text-2xl'
                   }`}
                 >
                   {venueName}
                 </h4>
-                <p className="mt-1 text-xs font-medium text-gold-dark">{city}</p>
+                <p className="mt-0.5 text-xs font-medium text-gold-dark">{city}</p>
                 <p
-                  className={`mt-3 max-w-sm text-xs leading-relaxed text-brown/75 ${
+                  className={`mt-2 max-w-sm text-xs leading-relaxed text-brown/75 ${
                     lang === 'gu' ? 'gu-text' : ''
                   }`}
                 >
@@ -250,7 +248,7 @@ export const VenueSection: React.FC<VenueSectionProps> = ({ lang, venue, copy })
                   href={directionsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-5 inline-flex items-center gap-2 rounded-full border border-gold bg-ivory-light px-5 py-2 text-xs font-semibold text-maroon shadow-sm transition hover:bg-champagne"
+                  className="mt-4 inline-flex items-center gap-2 rounded-full border border-gold bg-ivory-light px-5 py-2 text-xs font-semibold text-maroon shadow-sm transition hover:bg-champagne"
                 >
                   <Navigation className="h-3.5 w-3.5 text-maroon" />
                   <span className={lang === 'gu' ? 'gu-text' : ''}>{copy.openGoogleMaps}</span>

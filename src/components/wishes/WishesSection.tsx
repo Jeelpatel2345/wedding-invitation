@@ -65,7 +65,7 @@ export const WishesSection: React.FC<WishesSectionProps> = ({
   };
 
   return (
-    <section id="wishes" className="bg-champagne/35 px-4 py-16 sm:px-6 sm:py-24">
+    <section id="wishes" className="paper-texture px-4 py-10 sm:px-6 sm:py-14">
       <div className="mx-auto max-w-5xl">
         <SectionHeader
           eyebrow={copy.eyebrow}
@@ -74,17 +74,16 @@ export const WishesSection: React.FC<WishesSectionProps> = ({
           lang={lang}
         />
 
-        <div className="grid gap-8 lg:grid-cols-12">
-          {/* Wish Form */}
+        <div className="grid gap-6 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <form
               onSubmit={handleSubmit}
-              className="royal-frame space-y-4 rounded-3xl bg-ivory-light p-6"
+              className="royal-frame space-y-3.5 rounded-3xl bg-ivory-light p-5 sm:p-6"
             >
               <div>
                 <label
                   htmlFor="wish-name"
-                  className={`mb-1.5 block text-xs font-semibold uppercase tracking-wider text-maroon ${
+                  className={`mb-1 block text-xs font-semibold uppercase tracking-wider text-maroon ${
                     lang === 'gu' ? 'gu-text text-sm tracking-normal' : ''
                   }`}
                 >
@@ -97,14 +96,14 @@ export const WishesSection: React.FC<WishesSectionProps> = ({
                   value={guestName}
                   onChange={(e) => setGuestName(e.target.value)}
                   placeholder={copy.namePlaceholder}
-                  className="w-full rounded-xl border border-gold/60 bg-ivory px-3.5 py-2.5 text-sm text-brown placeholder:text-brown/45 focus:border-maroon focus:outline-none"
+                  className="w-full rounded-xl border border-gold/60 bg-ivory px-3.5 py-2 text-sm text-brown placeholder:text-brown/45 focus:border-maroon focus:outline-none"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="wish-msg"
-                  className={`mb-1.5 block text-xs font-semibold uppercase tracking-wider text-maroon ${
+                  className={`mb-1 block text-xs font-semibold uppercase tracking-wider text-maroon ${
                     lang === 'gu' ? 'gu-text text-sm tracking-normal' : ''
                   }`}
                 >
@@ -112,12 +111,12 @@ export const WishesSection: React.FC<WishesSectionProps> = ({
                 </label>
                 <textarea
                   id="wish-msg"
-                  rows={4}
+                  rows={3}
                   maxLength={500}
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder={copy.messagePlaceholder}
-                  className="w-full rounded-xl border border-gold/60 bg-ivory px-3.5 py-2.5 text-sm text-brown placeholder:text-brown/45 focus:border-maroon focus:outline-none"
+                  className="w-full rounded-xl border border-gold/60 bg-ivory px-3.5 py-2 text-sm text-brown placeholder:text-brown/45 focus:border-maroon focus:outline-none"
                 />
               </div>
 
@@ -135,7 +134,7 @@ export const WishesSection: React.FC<WishesSectionProps> = ({
               <button
                 type="submit"
                 disabled={submitting}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-maroon px-5 py-3 text-xs font-semibold tracking-wider text-ivory shadow transition hover:bg-maroon-dark disabled:opacity-60"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-maroon px-5 py-2.5 text-xs font-semibold tracking-wider text-ivory shadow transition hover:bg-maroon-dark disabled:opacity-60"
               >
                 <Heart className="h-4 w-4 text-gold-light" />
                 <span className={lang === 'gu' ? 'gu-text text-sm tracking-normal' : 'uppercase'}>
@@ -145,28 +144,29 @@ export const WishesSection: React.FC<WishesSectionProps> = ({
             </form>
           </div>
 
-          {/* Approved Blessing Cards Wall */}
           <div className="lg:col-span-7">
             {approvedWishes.length === 0 ? (
-              <div className="flex h-full min-h-[240px] flex-col items-center justify-center rounded-3xl border border-dashed border-gold/60 bg-ivory-light/70 p-8 text-center">
-                <Sparkles className="mb-3 h-7 w-7 text-gold-dark" />
+              <div className="flex h-full min-h-[200px] flex-col items-center justify-center rounded-3xl border border-dashed border-gold/60 bg-ivory-light/70 p-6 text-center">
+                <Sparkles className="mb-2 h-6 w-6 text-gold-dark" />
                 <p className={`text-sm text-brown/75 ${lang === 'gu' ? 'gu-text' : ''}`}>
                   {copy.emptyWall}
                 </p>
               </div>
             ) : (
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className="grid gap-3.5 sm:grid-cols-2">
                 {approvedWishes.map((wish, idx) => (
                   <motion.article
                     key={wish.id}
-                    initial={{ opacity: 0, y: 14 }}
+                    initial={{ opacity: 0, y: 12 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
-                    transition={{ duration: 0.45, delay: idx * 0.05 }}
-                    className="rounded-2xl border border-gold/50 bg-ivory-light p-5 shadow-sm"
+                    transition={{ duration: 0.4, delay: idx * 0.04 }}
+                    className="rounded-2xl border border-gold/50 bg-ivory-light p-4 shadow-sm"
                   >
-                    <p className="text-sm leading-relaxed text-brown/90">“{wish.message}”</p>
-                    <div className="mt-3 flex items-center justify-between border-t border-gold/20 pt-2.5">
+                    <p className="text-xs leading-relaxed text-brown/90 sm:text-sm">
+                      “{wish.message}”
+                    </p>
+                    <div className="mt-2.5 flex items-center justify-between border-t border-gold/20 pt-2">
                       <span className="text-xs font-semibold text-maroon">{wish.guest_name}</span>
                       <Heart className="h-3.5 w-3.5 text-gold-dark" />
                     </div>

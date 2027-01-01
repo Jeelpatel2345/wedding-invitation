@@ -24,20 +24,24 @@ export const Home: React.FC = () => {
   const [introDone, setIntroDone] = useState(false);
   const [musicPlaying, setMusicPlaying] = useState(false);
 
-  const handleIntroComplete = (withMusic: boolean) => {
+  const handleIntroComplete = async (withMusic: boolean) => {
     setIntroDone(true);
     if (withMusic) {
-      const started = royalAudio.start();
-      setMusicPlaying(started);
+      if (royalAudio.isPlaying()) {
+        setMusicPlaying(true);
+      } else {
+        const started = await royalAudio.start();
+        setMusicPlaying(started);
+      }
     }
   };
 
-  const handleToggleMusic = () => {
+  const handleToggleMusic = async () => {
     if (musicPlaying) {
       royalAudio.stop();
       setMusicPlaying(false);
     } else {
-      const started = royalAudio.start();
+      const started = await royalAudio.start();
       setMusicPlaying(started);
     }
   };
